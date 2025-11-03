@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+body{
+    margin: 0;
+    padding: 0;
+    /*background-color: #beb4c5;*/
+    font-family: "PT Sans", sans-serif;
+}
+
+.container{
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(to right,#2db8d9,#034959);
+    background-position: center;
+    background-size: cover;
+    position: relative;
+}
+
+.signupbox{
+    width: 90%;
+    max-width: 300px;
+    background: #fff;
+    color: #000;
+    top: 50%;
+    left: 50%;
+    position: absolute;
+    transform: translate(-50%,-50%);
+    padding: 25px 60px 25px;
+    border-radius: 10%;
+    text-align: center;
+}
+
+h2{
+    margin: 0;
+    padding: 10px 0 0px;
+    text-align: center;
+    font-size: 30px;
+}
+
+.input-field{
+    background: #eaeaea;
+    margin: 15px 0;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    max-height: 65px;
+    transition: max-height 0.5s;
+    overflow: hidden;
+}
+
+input{
+    width: 100%;
+    background: transparent;
+    border: 0;
+    outline: 0;
+    padding: 18px 15px;
+}
+
+.input-field i{
+    margin-left: 15px;
+    color: rgb(94, 92, 92);
+}
+
+.button{
+    width: 100%;
+    display: flex;
+    /*justify-content: space-between;*/
+}
+
+.button button{
+    margin-left: 75px;
+    flex-basis: 50%;
+    background: #09677D;
+    color: #fff;
+    height: 40px;
+    border-radius: 20px;
+    border: 0;
+    outline: 0;
+    cursor: pointer;
+    transition: background 1s;
+}
+
+.signupbox label{
+    font-size: large;
+    margin: 0;
+    font-weight: bold;
+    padding-bottom: 2%;
+}
+
+/*.signupbox input{
+    padding-left: 1%;
+    width: 100%;
+    margin-bottom: 20px;
+}*/
+
+.signupbox input[type="text"], input[type="password"], input[type="email"]{
+    /*border-bottom: 1px solid #000;
+    border-radius: 5px;
+    background: transparent;*/
+    height: 35;
+    color: #000;
+    font-size: 16;
+}
+
+.signupbox input[type="submit"]{
+    font-family: "PT Sans", sans-serif;
+    border: none;
+    outline: none;
+    height: 40px;
+    background: #09677D;
+    color: #fff;
+    font-size: large;
+    border-radius: 20px;     
+}
+
+.signupbox button[type="button"]:hover{
+    cursor: pointer;
+    background: #034959;
+    color: #fff;
+}

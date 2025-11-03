@@ -1,0 +1,35 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    background:  linear-gradient(to right,#2db8d9,#034959);
+}
+
+
+#cv-template{
+    display: none; } 
+.myimg{
+    border: 2px solid rgb(13, 145, 189);
+    border-radius: 50%;
+    height: 180px;
+    width: 180px;
+
+}
+
+.background{
+    background-color:rgb(235, 226, 226); 
+}
+
+a {
+    color:#23a01e; /* set the link color to red */
+  }
+
+a:visited {
+    color: rgb(235, 229, 246); /* set the color of visited links to purple */
+  }
+
+  a:hover {
+    color: rgb(93, 31, 226); /* set the color of links on hover to blue */
+  }  

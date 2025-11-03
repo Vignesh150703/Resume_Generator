@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume Generator</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="container" id="cv-form">
+    <h1 class="text-center my-4">Resume Generator</h1>
+    <div class="row">
+      <div class="col-md-6">
+        <h3>Personal Information</h3>
+        <div class="form-group">
+          <label for="nameField">Your Name </label>
+          <input type="text" id="nameField" placeholder="Enter Here" class="form-control" />
+        </div>
+        <div class="form-group mt-2">
+          <label for="contactField">Enter Phone Number (10 digits only):</label>
+          <input type="text" id="contactField" name="phone" required placeholder="Enter Here" class="form-control" />
+        </div>
+
+        <div class="form-froup mt-2">
+          <label for="addressField">Your Address </label>
+          <textarea type="text" id="addressField" placeholder="Enter Here" class="form-control" rows="5"></textarea>
+        </div>
+
+        <div class="form-group mt-3">
+          <label for="">Select Your Profile Picture</label>
+          <input id="imgField" type="file" class="form-control" />
+        </div>
+        <p class="text-secondry mt-2">Important Links</p>
+
+        <div class="form-froup mt-2">
+          <label for="contactField">FaceBook </label>
+          <input type="text" id="fbField" placeholder="Enter Here" class="form-control" />
+        </div>
+
+        <div class="form-froup mt-2">
+          <label for="contactField">Instagram</label>
+          <input type="text" id="instaField" placeholder="Enter Here" class="form-control" />
+        </div>
+
+        <div class="form-froup mt-2">
+          <label for="contactField">LinkedIn </label>
+          <input type="text" id="linkField" placeholder="Enter Here" class="form-control" />
+        </div>
+      </div>
+      <div class="col-md-6">
+        <h3>Professional Information</h3>
+
+        <div class="form-group mt-2">
+          <label for="">Objective</label>
+          <textarea id="objectiveField" placeholder="Enter here" class="form-control"></textarea>
+        </div>
+
+        <div class="form-group mt-2" id="we">
+          <label for="">Work Experience</label>
+          <textarea placeholder="Enter Here" class="form-control weField" rows="3"></textarea>
+
+          <!-- new textarea-->
+          <div class="container text-center mt-2" id="weAddButton">
+            <button onclick="addNewWeField()" class="btn btn-primary btn-sm">
+              Add
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group mt-2" id="aq">
+          <label for=""> Academic Qualification </label>
+          <textarea placeholder="Enter Here" class="form-control eqField" rows="3"></textarea>
+
+          <div class="container text-center mt-2" id="aqAddButton">
+            <button onclick="addNewaQField()" class="btn btn-primary btn-sm">
+              Add
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container text-center mt-3">
+      <button onclick="generateCV()" class="btn btn-success btn-lg">Generate CV</button>
+    </div>
+  </div>
+  <!--cv-template-->
+  <div class="container " id="cv-template">
+    <div class="row pt-4">
+      <div class="col-md-4 text-center py-5 pt-4 background">
+        <!--first-->
+        <img src=https://www.sketchappsources.com/resources/source-image/profile-illustration-gunaldi-yunus.png alt=""
+          class="img-fluid myimg" id="imgTemplate" />
+        <div class="container">
+          <p id="nameT1">Meghana Bandaru</p>
+          <p id="contactT">9177459912</p>
+          <p id="addressT">vizag</p>
+          <hr />
+          <p>
+            <a id="fbT" href="1#">www.facebook.com/meghana</a> <br>
+            <a id="instaT" href="1#">www.instagram.com/meghana</a> <br>
+            <a id="linkT" href="1#">www.linkedin.com/meghana</a> <br>
+          </p>
+        </div>
+      </div>
+      <div class="col-md-8 py-5">
+        <!--second-->
+        <h1 id="nameT2" class="text-center" style="font-weight: 800">Meghana Bandaru</h1>
+        <!--objective card-->
+        <div class="card mt-4">
+          <div class="card-header background">
+            <h3>Objective</h3>
+          </div>
+          <div class="card-body">
+            <p id="objectiveT">
+
+            </p>
+          </div>
+        </div>
+
+        <!--work exp-->
+        <div class="card mt-4">
+          <div class="card-header background">
+            <h3>Work Experience</h3>
+          </div>
+          <div class="card-body">
+            <ul id="weT">
+              <li>
+                dsfsdfsdfsd
+              </li>
+              <li>sdfsfsdf</li>
+              <li>sfsfsfsfs</li>
+            </ul>
+          </div>
+        </div>
+
+        <!--acaemic -->
+        <div class="card mt-4">
+          <div class="card-header background">
+            <h3>Academic Qualification</h3>
+          </div>
+          <div class="card-body">
+            <ul id="aqT">
+              <li>
+                dsfsdfsdfsd
+              </li>
+              <li>sdfsfsdf</li>
+              <li>sfsfsfsfs</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="container mt-3 text-center">
+          <button onclick="window.print()" class="btn background">
+            Print CV
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-w76AqPfDkMBDXo30jS1Sgez6pr3x5MlQ1ZAGC+nuZB+EYdgRZgiwxhTBTkF7CXvN"
+    crossorigin="anonymous"></script>
+  <!-- <script src="script.js"></script> -->
+  <script>
+    function addNewWeField() {
+      //console.log("Adding new field");
+      let newNode = document.createElement("textarea");
+      newNode.classList.add("form-control");
+      newNode.classList.add("weField");
+      newNode.classList.add("mt-2");
+      newNode.setAttribute("rows", 3);
+      newNode.setAttribute("placeholder", "Enter Here");
+
+
+      let weOb = document.getElementById("we");
+      let weAddButtonOb = document.getElementById("weAddButton");
+
+      weOb.insertBefore(newNode, weAddButtonOb);
+    }
+
+    function addNewaQField() {
+      let newNode = document.createElement("textarea");
+      newNode.classList.add("form-control");
+      newNode.classList.add("eqField");
+      newNode.classList.add("mt-2");
+      newNode.setAttribute("rows", 3);
+      newNode.setAttribute("placeholder", "Enter Here");
+
+
+      let aqOb = document.getElementById("aq");
+      let aqAddButtonOb = document.getElementById("aqAddButton");
+
+      aqOb.insertBefore(newNode, aqAddButtonOb);
+    }
+
+    //genrating cv
+    function generateCV() {
+      let nameField = document.getElementById("nameField").value;
+      let nameT1 = document.getElementById('nameT1');
+      nameT1.innerHTML = nameField;
+
+      //direct
+      document.getElementById("nameT2").innerHTML = nameField;
+      //contact
+
+      document.getElementById("contactT").innerHTML = document.getElementById("contactField").value;
+      //address
+      document.getElementById("addressT").innerHTML = document.getElementById("addressField").value;
+
+      document.getElementById("fbT").innerHTML = document.getElementById("fbField").value;
+      document.getElementById("instaT").innerHTML = document.getElementById("instaField").value;
+      document.getElementById("linkT").innerHTML = document.getElementById("linkField").value;
+
+      //objective
+      document.getElementById("objectiveT").innerHTML = document.getElementById("objectiveField").value;
+
+      //we
+      let = wes = document.getElementsByClassName("weField")
+      let str = "";
+      for (let e of wes) {
+        str = str + `<li> ${e.value} </li>`;
+      }
+      document.getElementById("weT").innerHTML = str;
+
+      //aq
+
+      let = aqs = document.getElementsByClassName("eqField")
+      let str1 = "";
+      for (let e of aqs) {
+        str1 += `<li>  ${e.value} </li>`;
+      }
+      document.getElementById("aqT").innerHTML = str1;
+
+
+      //code for setting image
+      let file = document.getElementById("imgField").files[0];
+      console.log(file);
+      let reader = new FileReader();
+      reader.readAsDataURL(file);
+      console.log(reader.result);
+
+
+
+
+      //set the img
+
+      reader.onloadend = function () {
+        document.getElementById("imgTemplate").src = reader.result;
+      };
+
+      document.getElementById("cv-form").style.display = 'none'
+      document.getElementById("cv-template").style.display = 'block'
+    }
+
+  </script>
+</body>
+
+</html>

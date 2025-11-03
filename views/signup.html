@@ -1,0 +1,67 @@
+<html>
+    <head>
+        <title>Sign up</title>
+        <link rel="stylesheet" type="text/css" href="su.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css"
+
+    </head>
+    <body>
+        <div class="container"> 
+        </div>
+        <div class="signupbox">
+            <h2>Sign up</h2>
+            <p align="center"><i>(Please fill the below details to create an account)</i></p>
+            <form action="/signup" method="post" id="mysubmitform">
+                <div class="input-group">
+                    <div class="input-field">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" id="name" placeholder="Name" name="name" required><br>
+                    </div>
+                    <div class="input-field">
+                        <i class="fa-solid fa-envelope"></i>
+                        <input type="email" id="email" placeholder="E-mail" name="email" required><br>
+                    </div>
+                    <div class="input-field">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="password" placeholder="Password" name="password" required><br>
+                    </div>
+                    <div class="input-field">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="confirmPassword" placeholder="Confirm Password" name="confirmPassword" required><br>
+                    </div>
+                    <div class="button">
+                        <button type="button" id="signup">Create account</button>
+                    </div>  
+                    <p>Already have an account? <a href="\login">Log in</a></p> 
+                </div>
+            </form>
+        </div>
+
+
+        <script>
+            const signupButton = document.getElementById("signup");
+            const signup = document.getElementById("mysubmitform");
+            signupButton.addEventListener("click", function() {
+                const name = document.getElementById("name").value;
+                const email = document.getElementById("email").value;
+                const password = document.getElementById("password").value;
+                const confirmPassword = document.getElementById("confirmPassword").value;
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (name.trim() === "" || email.trim() === "" || password.trim() === "" || confirmPassword.trim() === "") {
+                    alert("Please fill in all fields.");
+                } else if (password.length < 8) {
+                    alert("Password should be at least 8 characters long.");
+                } else if (password !== confirmPassword) {
+                    alert("Passwords do not match.");
+                } else if (!emailRegex.test(email)) {
+                    alert("Please enter a valid email address.");
+                } else {
+                    alert("Account created successfully!");
+                    signup.submit()
+                    // location.href = "/login";
+                }
+            });
+        </script>
+        
+    </body>
+</html>

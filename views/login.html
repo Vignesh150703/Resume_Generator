@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Login</title>
+	<link rel="stylesheet" type="text/css" href="li.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css"
+
+</head>
+<body>
+	<div class="container"> 
+	</div>
+	<div class="login">
+		<h2>Login</h2>
+		<form action="/login" method="post" id="myform">
+			<div class="input-group">
+				<div class="input-field">
+					<i class="fa-solid fa-envelope"></i>
+					<input type="email" id="email" placeholder="E-mail" name="email" required>
+				</div>
+				<div class="input-field">
+					<i class="fa-solid fa-lock"></i>
+					<input type="password" id="password" placeholder="Password" name="password" required>
+				</div>
+				<p align="left"><a href="#">Forgot password?</a><br></p>
+				<div class="button">
+					<button type="button" id="login">Login</button>
+				</div> 
+				<p>Don't have an account? <a href="\signup">Sign up</a></p> 
+			</div>
+		</form>
+	</div>
+
+	<script>
+        const loginButton = document.getElementById("login");
+        const myform = document.getElementById("myform");
+        loginButton.addEventListener("click", function() {
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (email.trim() === "" || password.trim() === "" ) {
+                alert("Please fill in all fields.");
+            } else if (password.length < 8) {
+                alert("Password should be at least 8 characters long.");
+            }
+              else if (!emailRegex.test(email)) {
+                alert("Please enter a valid email address.");
+            } 
+              else {
+                alert("logged in successfully!");
+				myform.submit()
+                // location.href = "homepage.html";
+            }
+        });
+    </script>
+</body>
+</html>
